@@ -68,6 +68,7 @@ python tools/patch.py --input Z_fc_0181.bin --spec patches/zfc-v2.json \
   - 格式：**未压缩 PCM WAV**（RIFF/WAVE，`pcm_s16le`）
   - 采样率：**8,000 Hz（8 kHz）** · 位深：**16-bit** · 声道：**单声道（Mono，1 ch）**
   - 时长 / 大小：PCM 数据区 **≤ 17,280 字节（约 1.08 秒）**，建议裁剪在 **1.0 秒以内**
+- **配套浏览器转换工具（推荐）**：使用配套工具 [zfc-shutter-converter](https://github.com/PuzzleFF/zfc-shutter-converter)（[在线打开即用](https://puzzleff.github.io/zfc-shutter-converter/)，纯本地浏览器运算不上传音频），支持波形裁剪、抗混叠重采样、试听与直写 SD 卡 `ZFC` 目录。
 - **使用 `ffmpeg` 转换示例**：
   ```bash
   ffmpeg -i input.wav -ar 8000 -ac 1 -c:a pcm_s16le -t 1.0 SHUTTER.WAV
@@ -121,7 +122,8 @@ python tools/patch.py --input Z_fc_0181.bin --spec patches/zfc-v2.json \
 
 - **SD card paths** (`ZFC\` in SD card root, 5 fixed slots): `ZFC\SHUTTER.WAV`, `ZFC\1.WAV` .. `ZFC\4.WAV`.
 - **Format**: uncompressed PCM WAV (`pcm_s16le`), **8,000 Hz**, **16-bit**, **Mono**, PCM payload **<= 17,280 bytes (~1.08 s)** (`<= 1.0 s` recommended).
-- **Conversion**: `ffmpeg -i input.wav -ar 8000 -ac 1 -c:a pcm_s16le -t 1.0 SHUTTER.WAV`
+- **Companion converter (recommended)**: Use [zfc-shutter-converter](https://github.com/PuzzleFF/zfc-shutter-converter) ([open in browser](https://puzzleff.github.io/zfc-shutter-converter/), 100% local offline processing) for waveform trimming, anti-aliased resampling, preview, and direct SD card export.
+- **Conversion (`ffmpeg`)**: `ffmpeg -i input.wav -ar 8000 -ac 1 -c:a pcm_s16le -t 1.0 SHUTTER.WAV`
 - Use only audio you have rights to use.
 
 ## Verification & Rollback Boundaries
